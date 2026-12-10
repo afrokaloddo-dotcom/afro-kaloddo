@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFRO KALODDO — Independent Intelligence</title>
+<meta name="description" content="AFRO KALODDO preserves Uganda's public-interest record and supports independent, evidence-based research, analysis and accountability.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0A0A0A">
+<style>
+:root{--gold:#C9A86A;--bg:#0A0A0A;--card:#141414;--line:#2A2A2A;--muted:#9A9A9A;--green:#25D366;--red:#ff6259}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eee;font:16px/1.55 Arial,sans-serif}header{position:sticky;top:0;background:#080808ee;border-bottom:1px solid var(--line);padding:14px 18px;z-index:5;display:flex;align-items:center;justify-content:space-between}header strong{color:var(--gold);letter-spacing:1.5px;font-size:20px}.wrap{max-width:950px;margin:auto;padding:18px}.hero{padding:35px 0 25px}.eyebrow{color:var(--gold);letter-spacing:2px;font-size:12px;font-weight:bold}.hero h1{font-size:clamp(30px,7vw,48px);line-height:1.1;margin:10px 0}.hero p{color:#c8c8c8;max-width:720px}.notice{border:1px solid #6b5838;background:#1b170f;padding:12px;border-radius:10px;color:#e8d7b7}.tabs{display:flex;gap:8px;overflow:auto;padding:10px 0}.tabs button,.btn{background:#202020;color:#eee;border:1px solid #444;border-radius:8px;padding:10px 13px;cursor:pointer}.tabs button.active,.btn.primary{background:var(--gold);color:#111;border-color:var(--gold);font-weight:bold}.panel,.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.muted{color:var(--muted)}label{display:block;color:#ddd;margin:10px 0 5px}input,textarea,select{width:100%;background:#090909;color:#eee;border:1px solid #444;border-radius:8px;padding:11px;font:inherit}textarea{min-height:110px;resize:vertical}.item h3{margin:4px 0;color:var(--gold)}.tag{display:inline-block;border:1px solid #665638;color:#e0c58f;border-radius:20px;padding:2px 9px;font-size:12px;margin:2px}.item p{white-space:pre-wrap}.hidden{display:none!important}a{color:#e0c58f}footer{border-top:1px solid var(--line);padding:25px 18px;color:var(--muted);text-align:center;margin-top:30px}.small{font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.result{white-space:pre-wrap;background:#090909;border:1px solid var(--line);padding:14px;border-radius:8px;min-height:60px}
+</style>
+</head>
+<body>
+<header><strong>AFRO KALODDO</strong><span class="muted small">Independent intelligence</span></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">UGANDA • AFRICA • THE WORLD</div>
+<h1>Independent. Evidence-based. Unafraid to question.</h1>
+<p>AFRO KALODDO is an independent research and public-interest archive platform preserving important records and examining power, policy, business, society and global developments.</p>
+<div class="notice"><b>Editorial promise:</b> We distinguish documented facts, allegations, opinions, analysis and unknowns. AI assistance is not proof. Claims require sources and human verification.</div>
+</section>
+<nav class="tabs" aria-label="Main sections">
+<button class="active" data-tab="home">Home</button><button data-tab="archive">Research archive</button><button data-tab="desk">AI research desk</button><button data-tab="submit">Add record</button><button data-tab="standards">Our standards</button>
+</nav>
+<section id="home" class="tab">
+<div class="grid">
+<div class="panel"><h2>Research & accountability</h2><p>Explore public-interest information on leadership, public resources, land, the economy, technology, human rights and African affairs.</p></div>
+<div class="panel"><h2>Preserve the record</h2><p>Catalogue public documents, videos, audio, interviews, statements and historical material with source details and context.</p></div>
+</div>
+<h2>Latest archive records</h2><div id="homeRecords"></div>
+</section>
+<section id="archive" class="tab hidden">
+<h2>Uganda research archive</h2><p class="muted">Search and filter locally saved records on this device.</p>
+<div class="grid"><div><label for="search">Search records</label><input id="search" placeholder="Search title, source or summary"></div><div><label for="filter">Category</label><select id="filter"><option value="">All categories</option><option>Politics</option><option>Land</option><option>Economy</option><option>Creators</option><option>History & Archives</option><option>Pan-African</option><option>Technology</option><option>Public services</option><option>Human rights</option></select></div></div>
+<div id="records"></div>
+</section>
+<section id="desk" class="tab hidden">
+<h2>AI research & investigation desk</h2>
+<p class="muted">Prepare material for analysis. The AI endpoint must be configured on a separate secure server before this feature can work.</p>
+<label for="task">Choose a task</label><select id="task"><option value="investigation">Investigation planning</option><option value="argument">Argument analysis</option><option value="claim">Claim assessment</option><option value="respect">Five-part Respect Test</option><option value="brief">Research/editorial brief</option></select>
+<label for="material">Paste the text, claim or source notes</label><textarea id="material" placeholder="Paste material to examine. Include source details where possible."></textarea>
+<label for="instructions">Additional instructions (optional)</label><textarea id="instructions" placeholder="What should the analysis focus on?"></textarea>
+<div class="actions"><button class="btn primary" id="analyze">Analyse material</button></div>
+<div id="aiResult" class="result" aria-live="polite">AI analysis is not connected yet. Configure the secure backend endpoint to enable this function.</div>
+<p class="small muted">Never paste confidential source identities or sensitive personal information into an unapproved AI service. AI output is a research aid, not verification.</p>
+</section>
+<section id="submit" class="tab hidden">
+<h2>Add a research record</h2><p class="muted">This version stores records in this browser only. It does not upload them to a central database.</p>
+<form id="recordForm">
+<label for="title">Record title *</label><input id="title" required maxlength="180">
+<div class="grid"><div><label for="category">Category</label><select id="category"><option>Politics</option><option>Land</option><option>Economy</option><option>Creators</option><option>History & Archives</option><option>Pan-African</option><option>Technology</option><option>Public services</option><option>Human rights</option></select></div><div><label for="type">Material type</label><select id="type"><option>Document</option><option>Video</option><option>Audio</option><option>Interview</option><option>Public statement</option><option>News report</option><option>Other</option></select></div></div>
+<label for="classification">Editorial classification</label><select id="classification"><option>Unverified claim</option><option>Allegation</option><option>Opinion</option><option>Analysis / inference</option><option>Documented fact (source cited)</option><option>Unknown / needs research</option></select>
+<label for="source">Source / creator</label><input id="source" maxlength="180">
+<label for="url">Source URL (optional)</label><input id="url" type="url" placeholder="https://">
+<label for="date">Original publication date (if known)</label><input id="date" type="date">
+<label for="summary">Summary and context *</label><textarea id="summary" required maxlength="6000"></textarea>
+<label for="evidence">Evidence, corroboration and right-of-reply notes</label><textarea id="evidence" maxlength="4000"></textarea>
+<button class="btn primary" type="submit">Save on this device</button>
+</form>
+<p id="saveMessage" class="small muted"></p>
+</section>
+<section id="standards" class="tab hidden">
+<h2>Editorial standards</h2>
+<div class="panel"><h3>1. Truth and evidence</h3><p>Separate what a source directly establishes from what it suggests. Record links, dates, provenance and limitations. Do not invent sources, statistics or quotations.</p></div>
+<div class="panel"><h3>2. Fairness and right of reply</h3><p>Serious allegations about identifiable people require careful corroboration and a meaningful opportunity to respond before publication as fact.</p></div>
+<div class="panel"><h3>3. Classification</h3><p><b>Documented fact:</b> supported by reliable evidence. <b>Allegation:</b> a claim that has not been established. <b>Opinion:</b> a viewpoint. <b>Analysis:</b> reasoned interpretation. <b>Unknown:</b> not yet established.</p></div>
+<div class="panel"><h3>4. Five-part Respect Test</h3><p><b>Respect, Consent, Truth, Culture and Harm.</b> Use these as editorial questions, not a scientific score or proof of wrongdoing.</p></div>
+<div class="panel"><h3>5. Privacy, safety and corrections</h3><p>Protect vulnerable people and confidential sources. Avoid unnecessary personal data. Correct material errors transparently and preserve a record of significant changes.</p></div>
+</section>
+</main>
+<footer>AFRO KALODDO by Kazibwe Fredrick<br><a href="https://wa.me/256703626960">Contact via WhatsApp</a><p class="small">Independent editorial project. Not affiliated with a political party or sponsor.</p></footer>
+<script>
+const KEY='kaloddo_v3_records';
+const examples=[
+ {id:'ex1',title:'How to assess a public policy announcement',category:'Politics',type:'Research guide',classification:'Analysis / inference',source:'AFRO KALODDO',date:'',summary:'Illustrative research guide: compare the announcement with the official policy text, budget allocation, implementation records and independent evidence. This is a guide, not a claim about a named person or institution.',evidence:'Example record for demonstration only.'},
+ {id:'ex2',title:'Preserving land and historical records',category:'Land',type:'Research guide',classification:'Unknown / needs research',source:'AFRO KALODDO',date:'',summary:'Illustrative archive entry: record the document title, issuing authority, date, location, provenance and any access restrictions. Verify authenticity before drawing conclusions.',evidence:'Example record for demonstration only.'}
+];
+function getRecords(){try{return JSON.parse(localStorage.getItem(KEY))||examples}catch(e){return examples}}
+function saveRecords(r){localStorage.setItem(KEY,JSON.stringify(r))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(r){return `<article class="item"><span class="tag">${esc(r.category)}</span><span class="tag">${esc(r.classification)}</span><h3>${esc(r.title)}</h3><p>${esc(r.summary)}</p><p class="small muted">${esc(r.type)} · ${esc(r.source)} ${r.date?'· '+esc(r.date):''}</p>${r.url?`<p><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open source</a></p>`:''}</article>`}
+function render(){const all=getRecords();document.getElementById('homeRecords').innerHTML=all.slice(-3).reverse().map(card).join('')||'<p class="muted">No records yet.</p>';const q=(document.getElementById('search')?.value||'').toLowerCase();const f=document.getElementById('filter')?.value||'';document.getElementById('records').innerHTML=all.filter(r=>(!f||r.category===f)&&(!q||[r.title,r.summary,r.source,r.category].join(' ').toLowerCase().includes(q))).slice().reverse().map(card).join('')||'<p class="muted">No matching records.</p>'}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));render()}));
+document.getElementById('search').addEventListener('input',render);document.getElementById('filter').addEventListener('change',render);
+document.getElementById('recordForm').addEventListener('submit',e=>{e.preventDefault();const url=document.getElementById('url').value.trim();if(url&&!/^https?:\/\//i.test(url)){alert('Please enter a valid http or https URL.');return}const r={id:'r'+Date.now(),title:title.value.trim(),category:category.value,type:type.value,classification:classification.value,source:source.value.trim(),url,date:date.value,summary:summary.value.trim(),evidence:evidence.value.trim()};const all=getRecords();all.push(r);saveRecords(all);e.target.reset();saveMessage.textContent='Saved in this browser on this device only. It has not been uploaded online.';render()});
+document.getElementById('analyze').addEventListener('click',async()=>{const out=document.getElementById('aiResult');const content=document.getElementById('material').value.trim();if(!content){out.textContent='Please paste material to analyse.';return}out.textContent='Connecting to the secure AI service…';try{const response=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:task.value,content,instructions:instructions.value})});if(!response.ok)throw new Error('AI service is not configured or returned an error.');const data=await response.json();out.textContent=data.output||'The AI service returned no analysis.'}catch(err){out.textContent='AI backend is not connected. This website is currently a static GitHub Pages site. A separately hosted secure backend is required. No API key should ever be placed in this HTML file.'}});
+render();
+</script>
+</body>
+</html>
