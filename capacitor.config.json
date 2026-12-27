@@ -1,0 +1,9 @@
+{
+  "appId": "com.afrokaloddo.app",
+  "appName": "AFRO KALODDO",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {}
+}
