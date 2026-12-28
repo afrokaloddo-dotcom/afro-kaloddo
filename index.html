@@ -186,7 +186,21 @@ let videos=read('videos',[
 let archive=read('archive',[]),reports=read('reports',[]);
 function persist(){write('videos',videos);write('saved',savedIds);write('archive',archive);write('reports',reports)}
 function enterPlatform(){currentUser.name=document.getElementById('name').value.trim()||'Guest';document.getElementById('mainNav').classList.remove('hidden');showPage('home');renderFeed()}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const target=document.getElementById(id);if(target)target.classList.add('active');if(id==='saved')renderSaved();if(id==='archive')renderArchive();window.scrollTo(0,0)}
+let currentPage='login';
+function showPage(id,push=true){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const target=document.getElementById(id);
+  if(target)target.classList.add('active');
+  if(id==='saved')renderSaved();
+  if(id==='archive')renderArchive();
+  currentPage=id;
+  if(push)history.pushState({page:id},'', '#'+id);
+  window.scrollTo(0,0);
+}
+window.addEventListener('popstate',e=>{
+  const id=(e.state&&e.state.page)||'home';
+  showPage(id,false);
+});
 function setCat(c,btn){currentCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderFeed()}
 function setSort(s){currentSort=s;renderFeed()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
