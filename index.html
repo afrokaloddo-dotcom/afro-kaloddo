@@ -410,3 +410,18 @@ d.appendChild(b);
 t.after(d);
 })();
 </script>
+<script>
+(function(){
+var news=[...document.querySelectorAll('button')].find(b=>b.textContent==='News');
+if(!news)return;
+var b=document.createElement('button');
+b.textContent='🤖 AI Filter';
+b.onclick=function(){
+var q=document.getElementById('search').value.trim();
+document.getElementById('webQuestion').value=q;
+showPage('webresearch');
+setTimeout(function(){document.getElementById('textOne').scrollIntoView()},300);
+};
+news.after(b);
+})();
+</script>
