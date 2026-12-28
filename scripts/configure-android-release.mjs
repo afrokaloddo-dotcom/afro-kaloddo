@@ -15,6 +15,6 @@ let manifest = fs.readFileSync(manifestPath, 'utf8');
 if (!/<application\b/.test(manifest)) throw new Error('Android application element not found');
 manifest = manifest.replace(/<application\b([^>]*)>/, (full, attrs) => {
   const next = attrs.replace(/\s+android:debuggable="[^"]*"/g, '').replace(/\s+android:allowBackup="[^"]*"/g, '');
-  return '<application' + next + ' android:debuggable="false" android:allowBackup="false">';
+  return '<application' + next + ' android:allowBackup="false">';
 });
 fs.writeFileSync(manifestPath, manifest);
