@@ -205,7 +205,25 @@ function verdictFor(v){const n=score(v);if(n<2.6)return{t:'Needs serious review'
 function renderFeed(){const search=document.getElementById('search');if(!search)return;const q=search.value.toLowerCase();let list=videos.filter(v=>(currentCat==='all'||v.cat===currentCat)&&[v.title,v.evidence,v.classification,v.source].join(' ').toLowerCase().includes(q));if(currentSort==='trending')list.sort((a,b)=>(b.views||0)-(a.views||0));else list.sort((a,b)=>String(b.id).localeCompare(String(a.id)));document.getElementById('count').textContent=`${list.length} items • ${videos.length} total`;const feed=document.getElementById('feed');feed.innerHTML='';if(!list.length){feed.innerHTML='<div class="card">No matching records yet.</div>';return}list.forEach(v=>{const vd=verdictFor(v),d=document.createElement('div');d.className='card';d.innerHTML=`<span class="badge ${vd.c==='fail'?'badge-red':vd.c==='pass'?'badge-green':''}">${esc((v.cat||'other').toUpperCase())}</span> <span class="badge badge-gray">${esc(v.classification||'Unclassified')}</span><h3>${esc(v.title)}</h3><p>${esc((v.evidence||'').slice(0,180))}${(v.evidence||'').length>180?'…':''}</p><p class="meta">${esc(v.date||'Date not supplied')} • Respect Test average ${score(v).toFixed(1)}/5 • ${Number(v.views)||0} opens</p>`;const b=document.createElement('button');b.className='btn';b.textContent='Open record and review →';b.onclick=()=>openVideo(v.id);d.appendChild(b);feed.appendChild(d)})}
 function safeUrl(raw){try{const u=new URL(raw);return ['https:','http:'].includes(u.protocol)?u:null}catch(e){return null}}
 function openVideo(id){const v=videos.find(x=>x.id===id);if(!v)return;currentId=id;v.views=(v.views||0)+1;persist();const vd=verdictFor(v);document.getElementById('vBadge').textContent=(v.cat||'RESEARCH').toUpperCase()+' • '+(v.classification||'Unclassified');document.getElementById('vTitle').textContent=v.title;document.getElementById('vMeta').textContent=`${v.date||'Date not supplied'} • Opened ${v.views} times`;document.getElementById('vStars').textContent=vd.stars;['respect','consent','truth','culture','harm'].forEach(k=>document.getElementById('v'+k[0].toUpperCase()+k.slice(1)).textContent=(Number(v[k])||1)+'/5');document.getElementById('vEvidence').textContent=v.evidence||'No description supplied.';document.getElementById('vVerdict').textContent=vd.t;document.getElementById('vVerdict').className=vd.c;document.getElementById('vVerdictText').textContent=vd.text;document.getElementById('vClass').textContent='Classification: '+(v.classification||'Not stated')+'. Source notes: '+(v.source||'Not supplied');document.getElementById('agreeN').textContent=v.agree||0;document.getElementById('disagreeN').textContent=v.disagree||0;const box=document.getElementById('vBox'),u=safeUrl(v.link||'');box.innerHTML='<div class="video-placeholder">Original material / media link<br><small>'+(u?esc(u.href):'No media link supplied')+'</small></div>';const out=document.getElementById('vLinkOut');out.innerHTML=u?`<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">Open original source →</a>`:'No original source link supplied.';showPage('video');renderFeed()}
-function vote(t){const v=videos.find(x=>x.id===currentId);if(!v)return;if(t==='agree')v.agree=(v.agree||0)+1;else v.disagree=(v.disagree||0)+1;persist();openVideo(currentId)}
+let votedIds=read('voted',{});
+function vote(t){
+  const v=videos.find(x=>x.id===currentId);
+  if(!v)return;
+  const p=votedIds[currentId];
+  if(p===t){
+    alert('You already voted on this record.');
+    return;
+  }
+  if(p==='agree')v.agree=Math.max(0,(v.agree||0)-1);
+  if(p==='disagree')v.disagree=Math.max(0,(v.disagree||0)-1);
+  if(t==='agree')v.agree=(v.agree||0)+1;
+  else v.disagree=(v.disagree||0)+1;
+  votedIds[currentId]=t;
+  write('voted',votedIds);
+  persist();
+  document.getElementById('agreeN').textContent=v.agree||0;
+  document.getElementById('disagreeN').textContent=v.disagree||0;
+}
 function shareWhatsApp(){const v=videos.find(x=>x.id===currentId);if(!v)return;openWhatsApp(`AFRO KALODDO research item: ${v.title}\nClassification: ${v.classification||'Not stated'}\nEvidence notes: ${v.evidence}\nSource: ${v.link||'Not supplied'}`)}
 function openWhatsApp(message){window.open('https://wa.me/256703626960?text='+encodeURIComponent(message),'_blank','noopener')}
 function toggleSave(){if(!currentId)return;if(savedIds.includes(currentId))savedIds=savedIds.filter(x=>x!==currentId);else savedIds.push(currentId);persist();alert(savedIds.includes(currentId)?'Saved on this device.':'Removed from saved items.')}
