@@ -392,3 +392,21 @@ renderFeed();
 </script>
 </body>
 </html>
+<script>
+(function(){
+var t=document.querySelector('.toolbar');
+var d=document.createElement('div');
+d.className='cats';
+[['Google','https://www.google.com/search?q='],['Bing','https://www.bing.com/search?q='],['DuckDuckGo','https://duckduckgo.com/?q='],['News','https://news.google.com/search?q=']].forEach(function(x){
+var b=document.createElement('button');
+b.textContent=x[0];
+b.onclick=function(){
+var q=document.getElementById('search').value.trim();
+if(!q){alert('Type search words first');return}
+window.open(x[1]+encodeURIComponent(q),'_blank');
+};
+d.appendChild(b);
+});
+t.after(d);
+})();
+</script>
