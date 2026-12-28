@@ -1,4 +1,4 @@
-name: AFRO KALODDO Android APK
+name: AFRO KALODDO Android Release
 
 on:
   push:
@@ -15,12 +15,24 @@ permissions:
   contents: read
 
 jobs:
-  build-debug-apk:
-    name: Build installable Android APK
+  build-release:
+    name: Build signed Android release
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Verify signing secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || (echo "Missing KEYSTORE_BASE64" && exit 1)
+          test -n "$KEYSTORE_PASSWORD" || (echo "Missing KEYSTORE_PASSWORD" && exit 1)
+          test -n "$KEY_ALIAS" || (echo "Missing KEY_ALIAS" && exit 1)
+          test -n "$KEY_PASSWORD" || (echo "Missing KEY_PASSWORD" && exit 1)
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -45,14 +57,33 @@ jobs:
       - name: Sync Android project
         run: npx cap sync android
 
-      - name: Build debug APK
-        working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+      - name: Restore release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/afro-kaloddo-release.jks"
+          chmod 600 "$RUNNER_TEMP/afro-kaloddo-release.jks"
 
-      - name: Publish APK artifact
+      - name: Configure production manifest and signing
+        run: node scripts/configure-android-release.mjs
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/afro-kaloddo-release.jks
+
+      - name: Build signed APK and App Bundle
+        working-directory: android
+        run: ./gradlew assembleRelease bundleRelease --no-daemon
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/afro-kaloddo-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+      - name: Publish release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: AFRO-KALODDO-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: AFRO-KALODDO-1.0.0-Release
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 30
